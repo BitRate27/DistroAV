@@ -476,6 +476,233 @@
             </item>
 
             <item>
+                <widget class="QGroupBox" name="hlsOutputGroupBox">
+                    <property name="styleSheet">
+                        <string notr="true">QWidget { padding-top: 1em; }</string>
+                    </property>
+                    <property name="title">
+                        <string>NDIPlugin.OutputSettings.GroupBox.Hls</string>
+                    </property>
+                    <property name="checkable">
+                        <bool>true</bool>
+                    </property>
+                    <layout class="QGridLayout">
+                        <item row="0" column="0">
+                            <widget class="QLabel" name="hlsOutputUrlLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.Url</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="0" column="1">
+                            <widget class="QLineEdit" name="hlsOutputUrl">
+                                <property name="toolTip">
+                                    <string>NDIPlugin.OutputSettings.Hls.Url.Tooltip</string>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="1" column="0">
+                            <widget class="QLabel" name="hlsOutputKeyLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.Key</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="1" column="1">
+                            <widget class="QLineEdit" name="hlsOutputKey">
+                                <property name="echoMode">
+                                    <enum>QLineEdit::Password</enum>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="2" column="0">
+                            <widget class="QLabel" name="hlsVideoBitrateLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.VideoBitrate</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="2" column="1">
+                            <widget class="QSpinBox" name="hlsVideoBitrate">
+                                <property name="toolTip">
+                                    <string>NDIPlugin.OutputSettings.Hls.VideoBitrate.Tooltip</string>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="suffix">
+                                    <string> kbps</string>
+                                </property>
+                                <property name="minimum">
+                                    <number>100</number>
+                                </property>
+                                <property name="maximum">
+                                    <number>50000</number>
+                                </property>
+                                <property name="singleStep">
+                                    <number>100</number>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="3" column="0">
+                            <widget class="QLabel" name="hlsAudioBitrateLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.AudioBitrate</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="3" column="1">
+                            <widget class="QSpinBox" name="hlsAudioBitrate">
+                                <property name="toolTip">
+                                    <string>NDIPlugin.OutputSettings.Hls.AudioBitrate.Tooltip</string>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="suffix">
+                                    <string> kbps</string>
+                                </property>
+                                <property name="minimum">
+                                    <number>32</number>
+                                </property>
+                                <property name="maximum">
+                                    <number>512</number>
+                                </property>
+                                <property name="singleStep">
+                                    <number>16</number>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="4" column="0">
+                            <widget class="QLabel" name="hlsMaxHeightLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.MaxHeight</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="4" column="1">
+                            <widget class="QSpinBox" name="hlsMaxHeight">
+                                <property name="toolTip">
+                                    <string>NDIPlugin.OutputSettings.Hls.MaxHeight.Tooltip</string>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="suffix">
+                                    <string> lines</string>
+                                </property>
+                                <property name="minimum">
+                                    <number>0</number>
+                                </property>
+                                <property name="maximum">
+                                    <number>4320</number>
+                                </property>
+                                <property name="singleStep">
+                                    <number>2</number>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="5" column="0">
+                            <widget class="QLabel" name="hlsFpsDivisorLabel">
+                                <property name="minimumSize">
+                                    <size>
+                                        <width>200</width>
+                                        <height>0</height>
+                                    </size>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>NDIPlugin.OutputSettings.Hls.FpsDivisor</string>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="5" column="1">
+                            <widget class="QSpinBox" name="hlsFpsDivisor">
+                                <property name="toolTip">
+                                    <string>NDIPlugin.OutputSettings.Hls.FpsDivisor.Tooltip</string>
+                                </property>
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; }</string>
+                                </property>
+                                <property name="minimum">
+                                    <number>1</number>
+                                </property>
+                                <property name="maximum">
+                                    <number>8</number>
+                                </property>
+                                <property name="singleStep">
+                                    <number>1</number>
+                                </property>
+                            </widget>
+                        </item>
+                        <item row="6" column="0" colspan="2">
+                            <widget class="QLabel" name="hlsOutputLastError">
+                                <property name="styleSheet">
+                                    <string notr="true">QWidget { padding: 0; color: red; }</string>
+                                </property>
+                                <property name="text">
+                                    <string>hlsOutputLastError</string>
+                                </property>
+                            </widget>
+                        </item>
+                    </layout>
+                </widget>
+            </item>
+
+            <item>
                 <widget class="QLabel" name="labelRequirements">
                     <property name="text">
                         <string>NDIPlugin.OutputSettings.Requirements</string>

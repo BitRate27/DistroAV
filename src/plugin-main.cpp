@@ -23,6 +23,7 @@
 #include "forms/update.h"
 #include "main-output.h"
 #include "preview-output.h"
+#include "hls-output.h"
 #include "network-monitor-dialog.h"
 
 #include <QAction>
@@ -489,7 +490,11 @@ bool obs_module_load(void)
 				if (event == OBS_FRONTEND_EVENT_FINISHED_LOADING) {
 					if (!plugin_features_registered) {
 						obs_log(LOG_WARNING,
-							"obs_module_load: NDI features not registered; skipping output initialization.");
+							"obs_module_load: NDI features not registered; skipping NDI output initialization.");
+						// The HLS output does not need the NDI library.
+						auto mw = static_cast<QMainWindow *>(obs_frontend_get_main_window());
+						QMetaObject::invokeMethod(
+							mw, [] { hls_output_init(); }, Qt::QueuedConnection);
 						return;
 					}
 
@@ -497,6 +502,7 @@ bool obs_module_load(void)
 					QMetaObject::invokeMethod(
 						main_window,
 						[] {
+							hls_output_init();
 							main_output_init();
 							preview_output_init();
 							if (Config::Current()->NetworkMonitorUp())
@@ -505,13 +511,16 @@ bool obs_module_load(void)
 						Qt::QueuedConnection);
 				} else if (event == OBS_FRONTEND_EVENT_EXIT) {
 					// Unknown why putting this in obs_module_unload causes a crash when closing OBS
+					hls_output_close();
 					main_output_close();
 					preview_output_close();
 					close_network_monitor_dialog();
 				} else if (event == OBS_FRONTEND_EVENT_PROFILE_CHANGING) {
+					hls_output_close();
 					main_output_close();
 					preview_output_close();
 				} else if (event == OBS_FRONTEND_EVENT_PROFILE_CHANGED) {
+					hls_output_init();
 					if (plugin_features_registered) {
 						main_output_init();
 						preview_output_init();

@@ -21,6 +21,7 @@
 #include "plugin-main.h"
 #include "main-output.h"
 #include "preview-output.h"
+#include "../hls-output.h"
 #include "../network-monitor-dialog.h"
 #include "update.h"
 #include "../config-notifier.h"
@@ -315,6 +316,14 @@ void OutputSettings::onFormAccepted()
 	replace_invalid_filename_chars(&config->PreviewOutputName);
 	config->PreviewOutputGroups = ui->previewOutputGroups->text();
 
+	config->HlsOutputEnabled = ui->hlsOutputGroupBox->isChecked();
+	config->HlsOutputUrl = ui->hlsOutputUrl->text().trimmed();
+	config->HlsOutputKey = ui->hlsOutputKey->text();
+	config->HlsVideoBitrate = ui->hlsVideoBitrate->value();
+	config->HlsAudioBitrate = ui->hlsAudioBitrate->value();
+	config->HlsMaxHeight = ui->hlsMaxHeight->value();
+	config->HlsFpsDivisor = ui->hlsFpsDivisor->value();
+
 	config->TallyProgramEnabled = ui->tallyProgramCheckBox->isChecked();
 	config->TallyPreviewEnabled = ui->tallyPreviewCheckBox->isChecked();
 
@@ -332,6 +341,24 @@ void OutputSettings::onFormAccepted()
 		config->PreviewOutputName.toUtf8().constData(), config->PreviewOutputGroups.toUtf8().constData());
 
 	config->Save();
+
+	// Restart the HLS output when it is switched on or any of its settings changed.
+	// An output that is enabled but not running (ex: it failed earlier) is retried on Apply.
+	if (config->HlsOutputEnabled) {
+		if (!hls_output_is_active() || (last_config.HlsOutputEnabled != config->HlsOutputEnabled) ||
+		    (last_config.HlsOutputUrl != config->HlsOutputUrl) ||
+		    (last_config.HlsOutputKey != config->HlsOutputKey) ||
+		    (last_config.HlsVideoBitrate != config->HlsVideoBitrate) ||
+		    (last_config.HlsAudioBitrate != config->HlsAudioBitrate) ||
+		    (last_config.HlsMaxHeight != config->HlsMaxHeight) ||
+		    (last_config.HlsFpsDivisor != config->HlsFpsDivisor)) {
+			obs_log(LOG_INFO, "Initializing HLS output");
+			hls_output_init();
+		}
+	} else {
+		hls_output_stop();
+	}
+	refreshHlsError();
 
 	if (mainSupported && config->OutputEnabled && !config->OutputName.isEmpty()) {
 		if ((last_config.OutputEnabled != config->OutputEnabled) ||
@@ -374,6 +401,18 @@ void OutputSettings::onConfigChanged()
 		return;
 
 	refreshUI();
+}
+
+void OutputSettings::refreshHlsError()
+{
+	auto hlsError = hls_output_last_error();
+	ui->hlsOutputLastError->setText(hlsError);
+	if (hlsError.isEmpty()) {
+		ui->hlsOutputLastError->setFixedHeight(0); // don't waste dialog space if error is no longer valid.
+	} else {
+		ui->hlsOutputLastError->setMinimumHeight(0);
+		ui->hlsOutputLastError->setMaximumHeight(QWIDGETSIZE_MAX);
+	}
 }
 
 void OutputSettings::refreshUI()
@@ -439,6 +478,15 @@ void OutputSettings::refreshUI()
 	applyIndicator(ui->previewOutputSending, previewSendInfo != nullptr);
 	applyIndicator(ui->previewOutputDiscoverable, previewSendInfo && previewSendInfo->is_discoverable());
 	applyIndicator(ui->previewOutputReceiving, previewSendInfo && previewSendInfo->get_receivers() > 0);
+
+	ui->hlsOutputGroupBox->setChecked(config->HlsOutputEnabled);
+	ui->hlsOutputUrl->setText(config->HlsOutputUrl);
+	ui->hlsOutputKey->setText(config->HlsOutputKey);
+	ui->hlsVideoBitrate->setValue(config->HlsVideoBitrate);
+	ui->hlsAudioBitrate->setValue(config->HlsAudioBitrate);
+	ui->hlsMaxHeight->setValue(config->HlsMaxHeight);
+	ui->hlsFpsDivisor->setValue(config->HlsFpsDivisor);
+	refreshHlsError();
 
 	ui->tallyProgramCheckBox->setChecked(config->TallyProgramEnabled);
 	ui->tallyPreviewCheckBox->setChecked(config->TallyPreviewEnabled);

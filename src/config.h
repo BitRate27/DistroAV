@@ -90,6 +90,18 @@ public:
 	bool TallyProgramEnabled;
 	bool TallyPreviewEnabled;
 
+	// HLS push output (OBS program mix, H.264/AAC, PUT to an HLS ingest URL).
+	// HlsOutputUrl may contain "{stream_key}", which is replaced by HlsOutputKey.
+	bool HlsOutputEnabled;
+	QString HlsOutputUrl;
+	QString HlsOutputKey;
+	int HlsVideoBitrate; // kbps
+	int HlsAudioBitrate; // kbps
+	// Scale the encoded video down to at most this many lines (0 = OBS output size).
+	int HlsMaxHeight;
+	// Encode every Nth OBS frame (1 = OBS fps, 2 = half, ...). Cuts CPU use.
+	int HlsFpsDivisor;
+
 	QString GetInstallGUID();
 	bool AutoCheckForUpdates();
 	void AutoCheckForUpdates(bool value);

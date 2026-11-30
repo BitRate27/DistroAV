@@ -35,6 +35,13 @@
 #define PARAM_PREVIEW_OUTPUT_GROUPS "PreviewOutputGroups"
 #define PARAM_TALLY_PROGRAM_ENABLED "TallyProgramEnabled"
 #define PARAM_TALLY_PREVIEW_ENABLED "TallyPreviewEnabled"
+#define PARAM_HLS_OUTPUT_ENABLED "HlsOutputEnabled"
+#define PARAM_HLS_OUTPUT_URL "HlsOutputUrl"
+#define PARAM_HLS_OUTPUT_KEY "HlsOutputKey"
+#define PARAM_HLS_VIDEO_BITRATE "HlsVideoBitrate"
+#define PARAM_HLS_AUDIO_BITRATE "HlsAudioBitrate"
+#define PARAM_HLS_MAX_HEIGHT "HlsMaxHeight"
+#define PARAM_HLS_FPS_DIVISOR "HlsFpsDivisor"
 #define PARAM_SKIP_UPDATE_VERSION "SkipUpdateVersion"
 #define PARAM_NETWORK_MONITOR_UP "NetworkMonitorUp"
 #define PARAM_NETWORK_MONITOR_ENABLED "NetworkMonitorEnabled"
@@ -229,7 +236,14 @@ Config::Config()
 	  PreviewOutputName("OBS Preview"),
 	  PreviewOutputGroups(""),
 	  TallyProgramEnabled(true),
-	  TallyPreviewEnabled(true)
+	  TallyPreviewEnabled(true),
+	  HlsOutputEnabled(false),
+	  HlsOutputUrl(""),
+	  HlsOutputKey(""),
+	  HlsVideoBitrate(4500),
+	  HlsAudioBitrate(160),
+	  HlsMaxHeight(720),
+	  HlsFpsDivisor(2)
 {
 	ProcessCommandLine();
 	SetDefaultsToUserStore();
@@ -253,6 +267,14 @@ void Config::SetDefaultsToUserStore()
 
 		config_set_default_bool(obs_config, SECTION_NAME, PARAM_TALLY_PROGRAM_ENABLED, TallyProgramEnabled);
 		config_set_default_bool(obs_config, SECTION_NAME, PARAM_TALLY_PREVIEW_ENABLED, TallyPreviewEnabled);
+
+		config_set_default_bool(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_ENABLED, HlsOutputEnabled);
+		config_set_default_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_URL, QT_TO_UTF8(HlsOutputUrl));
+		config_set_default_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_KEY, QT_TO_UTF8(HlsOutputKey));
+		config_set_default_int(obs_config, SECTION_NAME, PARAM_HLS_VIDEO_BITRATE, HlsVideoBitrate);
+		config_set_default_int(obs_config, SECTION_NAME, PARAM_HLS_AUDIO_BITRATE, HlsAudioBitrate);
+		config_set_default_int(obs_config, SECTION_NAME, PARAM_HLS_MAX_HEIGHT, HlsMaxHeight);
+		config_set_default_int(obs_config, SECTION_NAME, PARAM_HLS_FPS_DIVISOR, HlsFpsDivisor);
 
 		config_set_default_bool(obs_config, SECTION_NAME, PARAM_NETWORK_MONITOR_UP, false);
 		config_set_default_bool(obs_config, SECTION_NAME, PARAM_NETWORK_MONITOR_ENABLED, true);
@@ -305,6 +327,14 @@ void Config::Load()
 
 		TallyProgramEnabled = config_get_bool(obs_config, SECTION_NAME, PARAM_TALLY_PROGRAM_ENABLED);
 		TallyPreviewEnabled = config_get_bool(obs_config, SECTION_NAME, PARAM_TALLY_PREVIEW_ENABLED);
+
+		HlsOutputEnabled = config_get_bool(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_ENABLED);
+		HlsOutputUrl = config_get_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_URL);
+		HlsOutputKey = config_get_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_KEY);
+		HlsVideoBitrate = (int)config_get_int(obs_config, SECTION_NAME, PARAM_HLS_VIDEO_BITRATE);
+		HlsAudioBitrate = (int)config_get_int(obs_config, SECTION_NAME, PARAM_HLS_AUDIO_BITRATE);
+		HlsMaxHeight = (int)config_get_int(obs_config, SECTION_NAME, PARAM_HLS_MAX_HEIGHT);
+		HlsFpsDivisor = (int)config_get_int(obs_config, SECTION_NAME, PARAM_HLS_FPS_DIVISOR);
 	}
 }
 
@@ -323,6 +353,14 @@ void Config::Save()
 
 		config_set_bool(obs_config, SECTION_NAME, PARAM_TALLY_PROGRAM_ENABLED, TallyProgramEnabled);
 		config_set_bool(obs_config, SECTION_NAME, PARAM_TALLY_PREVIEW_ENABLED, TallyPreviewEnabled);
+
+		config_set_bool(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_ENABLED, HlsOutputEnabled);
+		config_set_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_URL, QT_TO_UTF8(HlsOutputUrl));
+		config_set_string(obs_config, SECTION_NAME, PARAM_HLS_OUTPUT_KEY, QT_TO_UTF8(HlsOutputKey));
+		config_set_int(obs_config, SECTION_NAME, PARAM_HLS_VIDEO_BITRATE, HlsVideoBitrate);
+		config_set_int(obs_config, SECTION_NAME, PARAM_HLS_AUDIO_BITRATE, HlsAudioBitrate);
+		config_set_int(obs_config, SECTION_NAME, PARAM_HLS_MAX_HEIGHT, HlsMaxHeight);
+		config_set_int(obs_config, SECTION_NAME, PARAM_HLS_FPS_DIVISOR, HlsFpsDivisor);
 
 		config_save(obs_config);
 

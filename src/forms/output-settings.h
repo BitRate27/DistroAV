@@ -32,6 +32,7 @@ private slots:
 
 private:
 	void refreshUI();
+	void refreshHlsError();
 
 private:
 	std::unique_ptr<Ui::OutputSettings> ui;
